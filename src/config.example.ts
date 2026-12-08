@@ -107,8 +107,8 @@ export const config: DashboardConfig = {
           name: 'Office NAS',
           host: 'nas.internal.example.com',
           https: '/',
-          // `internal: true` services are only checked from a browser on the
-          // local network, never from Cloudflare's edge.
+          // `internal: true` services are skipped by Cloudflare edge checks
+          // (results can be posted to /api/probe instead).
           internal: true,
           location: '🏢',
           locationTitle: 'Office',
@@ -121,8 +121,8 @@ export const config: DashboardConfig = {
 
 /**
  * Optional: dynamic-DNS clients to watch, if you point a DDNS updater at this
- * worker's database (see docs/ddns.md). Empty by default — the DDNS panel stays
- * hidden and no DDNS alerting runs.
+ * worker's database (see docs/configuration.md#ddns-log). Empty by default —
+ * the DDNS panel stays hidden and no DDNS alerting runs.
  *
  * `heartbeat: true` means the client re-sends on a fixed interval, so silence
  * is meaningful and staleness alerting applies. Clients that only report on IP

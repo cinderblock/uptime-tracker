@@ -25,12 +25,12 @@ upload_source_maps = true
 #
 # PLAN=free  — Workers Free ($0/mo). Fits inside 10 ms CPU/invocation,
 #              1,000 KV writes/day, 100,000 D1 rows written/day, and
-#              50 subrequests/invocation. Aggregates live in D1 and KV is
-#              written only when state actually changes.
+#              50 subrequests/invocation. Aggregates and status blobs live in D1
+#              to stay within KV's daily write cap.
 #
 # The two are NOT the same code path with different numbers — the free plan's
 # 10 ms CPU ceiling can't absorb the megabyte-scale JSON round-trip the paid
-# profile does each tick. See src/plan.ts.
+# profile does. See docs/plans.md and src/plan.ts.
 #
 # Keep CRON_INTERVAL_MINUTES in sync with [triggers] below; cache TTLs and
 # per-day budgets are derived from it.
@@ -54,8 +54,7 @@ CHECK_CONCURRENCY = "25" # free: "6" (free plan allows 6 simultaneous connection
 
 # Optional: days of raw check history to keep. Defaults to 30 (paid) / 7 (free).
 # LOWERING THIS DELETES history past the new window on the next cleanup tick —
-# including implicitly, by switching PLAN from paid to free. See the README's
-# "Switching plans" section.
+# including implicitly, by switching PLAN from paid to free. See docs/plans.md.
 # HISTORY_RETENTION_DAYS = "30"
 
 # ── Web Push (optional) ──────────────────────────────────────────────────────
@@ -67,13 +66,13 @@ VAPID_SUBJECT = "mailto:you@example.com"     # mailto: or https:// identifying t
 
 # ── Cost monitor (optional) ──────────────────────────────────────────────────
 # Polls Cloudflare's GraphQL Analytics API hourly to track your own usage/spend.
-# Leave CF_ACCOUNT_ID empty to disable the whole feature.
+# Leave CF_ACCOUNT_ID empty to skip Cloudflare analytics polling.
 #   wrangler secret put CF_ANALYTICS_TOKEN   # needs Account Analytics:Read
 CF_ACCOUNT_ID = ""
 
 # ── Public mode (optional) ───────────────────────────────────────────────────
 # "true": anyone may read the status page; DDNS, cost, errors and admin pages
-# need a login (DASHBOARD_PASSWORD below). See README "Public mode".
+# need a login (DASHBOARD_PASSWORD below). See docs/configuration.md.
 # PUBLIC_DASHBOARD = "true"
 
 # Most push subscriptions accepted from non-admins (default 100).
@@ -94,9 +93,10 @@ CF_ACCOUNT_ID = ""
 # VAPID_PRIVATE_KEY   Web Push signing key.
 # SUBSCRIBE_PASSWORD  Optional code a non-admin must enter to subscribe to push.
 # SECRET_SERVICES     Optional JSON array of services checked directly, whose
-#                     address is never shown. See README "Secret services".
+#                     address is never shown. See docs/configuration.md.
 # GITHUB_TOKEN        Only needed for private repos in the workflow badges panel.
-# CF_ANALYTICS_TOKEN  Cost monitor.
+# CF_ANALYTICS_TOKEN  Cost monitor (Account Analytics:Read).
+# USAGE_TOKEN         Bearer token for POST /api/usage (unset disables endpoint).
 
 [[d1_databases]]
 binding = "DB"
