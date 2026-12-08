@@ -136,7 +136,7 @@ function renderHeaderStat(label: string, tooltip: string, micros: bigint): strin
 export function renderCostPanelHtml(data: CostPanelData): string {
   const thresholds =
     data.thresholds.length === 0
-      ? '<div class="cost-empty">no thresholds configured — seed via SQL (see plans/cost-monitor.md)</div>'
+      ? '<div class="cost-empty">no thresholds configured — set KV key cost:thresholds (see docs/configuration.md)</div>'
       : data.thresholds.map(renderThresholdRow).join('');
 
   // No bell button here — the existing notif-settings-modal is keyed to
