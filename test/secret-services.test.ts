@@ -117,6 +117,8 @@ describe('parseSecretServices', () => {
       { ...good, id: 'u', host: `evil\r\nX: ${secretish}` },
       { ...good, id: 'helena' },
       { ...good, id: 'helena' },
+      { ...good, id: 't', address: '2001:db8::77' },
+      { ...good, id: 's', address: `${secretish}:8080` },
     ];
     const r = parseSecretServices(JSON.stringify(bad));
     expect('errors' in r).toBe(true);
@@ -130,6 +132,14 @@ describe('parseSecretServices', () => {
     expect(errors.some(e => e.startsWith('entry 5: unknown field "extra"'))).toBe(true);
     expect(errors.some(e => e.startsWith('entry 6: "host"'))).toBe(true);
     expect(errors.some(e => e.startsWith('entry 8: "id" is a duplicate'))).toBe(true);
+    expect(errors.join('\n')).not.toContain('2001:db8::77');
+    expect(errors.some(e => e.startsWith('entry 9: "address" with a colon'))).toBe(true);
+    expect(errors.some(e => e.startsWith('entry 10: "address" with a colon'))).toBe(true);
+  });
+
+  test('accepts a bracketed IPv6 address', () => {
+    const r = parseSecretServices(JSON.stringify([{ ...good, address: '[2001:db8::10]' }]));
+    expect('entries' in r).toBe(true);
   });
 
   test('rejects a non-array', () => {

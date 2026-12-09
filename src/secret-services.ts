@@ -28,7 +28,8 @@ export interface SecretServiceEntry {
   /** Panel to show it in: an existing panel's name, or a new one. Default "Direct checks". */
   panel?: string;
   labels?: string[];
-  /** IP or hostname to connect to. Never shown anywhere. */
+  /** IP or hostname to connect to; an IPv6 address goes in brackets, `[2001:db8::1]`.
+   *  Never shown anywhere. */
   address: string;
   /** Default 80 for `http`, 443 for `tcp`. */
   port?: number;
@@ -120,6 +121,11 @@ export function parseSecretServices(raw: string): { entries: SecretServiceEntry[
     }
     if (!isString('address', 253) || !TOKEN.test(e.address as string) || /[/@]/.test(e.address as string)) {
       errors.push(`${at}: "address" must be a bare IP or hostname`);
+    } else if ((e.address as string).includes(':') && !/^\[[0-9a-fA-F:.]+\]$/.test(e.address as string)) {
+      // connect() joins hostname and port as "host:port", so a bare IPv6 address
+      // can't be parsed and every check fails with "cannot connect to the
+      // specified address". A port belongs in "port", not here.
+      errors.push(`${at}: "address" with a colon must be an IPv6 address in brackets, like [2001:db8::1]`);
     }
     if (e.port !== undefined && (!isInt('port', 1, 65535) || e.port === 25)) {
       errors.push(`${at}: "port" must be an integer 1–65535 (not 25, which Workers block)`);

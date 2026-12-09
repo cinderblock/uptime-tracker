@@ -169,20 +169,20 @@ Paste a JSON array:
 ]
 ```
 
-| Field      | Applies to | Description                                                                     |
-| ---------- | ---------- | ------------------------------------------------------------------------------- |
-| `id`       | all        | Required. Unique opaque id, 1–40 chars (`[a-z0-9-]`, starting with `[a-z0-9]`). |
-| `name`     | all        | Required. Public display name (max 80 chars). Do not put the address in it.     |
-| `address`  | all        | Required. Bare IP or hostname to connect to. Never stored or returned.          |
-| `kind`     | all        | Required. `"http"` (plain HTTP/1.1 request) or `"tcp"` (TCP connect check).     |
-| `panel`    | all        | Optional panel name (existing or new). Defaults to `"Direct checks"`.           |
-| `labels`   | all        | Optional array of label ids from `config.labels`.                               |
-| `port`     | all        | Optional `1`–`65535` (not `25`). Defaults to `80` (`http`) or `443` (`tcp`).    |
-| `timeout`  | all        | Optional `1`–`30` seconds. Defaults to `10`.                                    |
-| `host`     | `http`     | Required for `http`. Sent as the `Host` header. Never stored or returned.       |
-| `path`     | `http`     | Optional path starting with `/`, no whitespace. Defaults to `"/"`.              |
-| `expect`   | `http`     | Optional status `100`–`599`. Defaults to `200` (accepts any `2xx`).             |
-| `redirect` | `http`     | Optional expected `Location` substring on a `3xx` response.                     |
+| Field      | Applies to | Description                                                                            |
+| ---------- | ---------- | -------------------------------------------------------------------------------------- |
+| `id`       | all        | Required. Unique opaque id, 1–40 chars (`[a-z0-9-]`, starting with `[a-z0-9]`).        |
+| `name`     | all        | Required. Public display name (max 80 chars). Do not put the address in it.            |
+| `address`  | all        | Required. IP or hostname; IPv6 in brackets, `[2001:db8::1]`. Never stored or returned. |
+| `kind`     | all        | Required. `"http"` (plain HTTP/1.1 request) or `"tcp"` (TCP connect check).            |
+| `panel`    | all        | Optional panel name (existing or new). Defaults to `"Direct checks"`.                  |
+| `labels`   | all        | Optional array of label ids from `config.labels`.                                      |
+| `port`     | all        | Optional `1`–`65535` (not `25`). Defaults to `80` (`http`) or `443` (`tcp`).           |
+| `timeout`  | all        | Optional `1`–`30` seconds. Defaults to `10`.                                           |
+| `host`     | `http`     | Required for `http`. Sent as the `Host` header. Never stored or returned.              |
+| `path`     | `http`     | Optional path starting with `/`, no whitespace. Defaults to `"/"`.                     |
+| `expect`   | `http`     | Optional status `100`–`599`. Defaults to `200` (accepts any `2xx`).                    |
+| `redirect` | `http`     | Optional expected `Location` substring on a `3xx` response.                            |
 
 Secret services appear on the dashboard with a **DIRECT** pill (no hyperlink). Status, charts, uptime, timeline, and push notifications work normally using the opaque key `secret:<id>` and URL `secret://<id>`. Both `address` and `host` are scrubbed (`[hidden]`) from any error message before storage or logging. A malformed secret logs only entry index and field names (never values) and disables secret services without affecting other checks.
 
